@@ -29,7 +29,7 @@ typedef enum {
     ROW_SORT,
     ROW_LOG,
     ROW_CACHE,
-    ROW_PEOXY,
+    ROW_PROXY,
     ROW_NETWORK,
     ROW_VERSION,
     ROW_COUNT
