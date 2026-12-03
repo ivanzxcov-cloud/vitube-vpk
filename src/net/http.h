@@ -16,6 +16,8 @@ void http_buf_free(http_buf_t *buf);
 int http_init(void);
 void http_shutdown(void);
 int http_connected(void);
+void http_set_proxy_url(const char *url);
+const char *http_proxy_url(void);
 
 /* All calls return 0 on success (any HTTP status), <0 on transport error.
  * *status receives the HTTP status code. extra_headers is a NULL-terminated
