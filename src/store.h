@@ -48,4 +48,7 @@ enum { VT_CHANNEL_SORT_RECENT = 0, VT_CHANNEL_SORT_ALPHA };
 int vt_store_channel_sort(void);
 void vt_store_set_channel_sort(int sort);
 
+const char *vt_store_proxy_url(void);
+void vt_store_set_proxy_url(const char *url);
+
 #endif
