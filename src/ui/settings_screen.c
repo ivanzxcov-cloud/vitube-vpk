@@ -66,8 +66,7 @@ static const char *row_label(int row) {
     case ROW_HD:       return vt_str(S_ROW_QUALITY);
     case ROW_REGION:   return vt_str(S_ROW_REGION);
     case ROW_LANGUAGE: return vt_str(S_ROW_LANGUAGE);
-    case ROW_SORT:     return vt_str(S_ROW_SORT);
-    case ROW_PROXY:    return vt_str(S_ROW_PROXY);
+    case ROW_PROXY: return "Proxy";
     case ROW_LOG:      return vt_str(S_ROW_LOG);
     case ROW_CACHE:    return vt_str(S_ROW_CACHE);
 case ROW_PROXY:    return "Proxy";
