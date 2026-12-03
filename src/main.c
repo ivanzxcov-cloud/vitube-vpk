@@ -59,9 +59,11 @@ int main(void) {
     yt_region_load();
     /* After the region: VT_LANG_AUTO resolves against it. */
     vt_lang_load();
-    vt_store_load();
+vt_store_load();
 
-    int network_ready = http_init() == 0;
+http_set_proxy_url(vt_store_proxy_url());
+
+int network_ready = http_init() == 0;
     if (network_ready) {
         yt_oauth_load();
         vt_thumbs_init();
