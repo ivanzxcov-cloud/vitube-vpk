@@ -69,6 +69,7 @@ static void save(void) {
     }
     json_object_set_new(root, "searches", searches);
     json_object_set_new(root, "channel_sort", json_integer(g_channel_sort));
+    json_object_set_new(root, "proxy_url", json_string(g_proxy_url));
     char *text = json_dumps(root, JSON_COMPACT);
     json_decref(root);
     if (!text) return;
@@ -96,6 +97,7 @@ void vt_store_load(void) {
     g_history_count = 0;
     g_search_count = 0;
     g_channel_sort = 0;
+    g_proxy_url[0] = '\0';
 
     char *buf = malloc(STORE_READ_MAX + 1);
     if (!buf) return;
@@ -155,6 +157,7 @@ void vt_store_load(void) {
     }
     json_t *sort = json_object_get(root, "channel_sort");
     if (json_is_integer(sort)) g_channel_sort = (int)json_integer_value(sort);
+    copy_field(g_proxy_url, sizeof(g_proxy_url), root, "proxy_url");
     json_decref(root);
     vt_log("store: %d watched, %d searches, sort=%d", g_history_count,
            g_search_count, g_channel_sort);
@@ -223,5 +226,15 @@ int vt_store_channel_sort(void) { return g_channel_sort; }
 void vt_store_set_channel_sort(int sort) {
     if (sort == g_channel_sort) return;
     g_channel_sort = sort;
+    save();
+}
+const char *vt_store_proxy_url(void) {
+    return g_proxy_url;
+}
+
+void vt_store_set_proxy_url(const char *url) {
+    if (!url) url = "";
+    if (strcmp(g_proxy_url, url) == 0) return;
+    copy_utf8(g_proxy_url, sizeof(g_proxy_url), url);
     save();
 }
