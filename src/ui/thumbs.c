@@ -17,6 +17,8 @@
 #include "app.h"
 #include "log.h"
 
+#include "net/http.h"
+
 #define THUMB_SLOTS 48
 #define THUMB_KEY_MAX 32
 #define THUMB_URL_MAX 256 /* matches YT_THUMB_URL_MAX in yt/model.h */
@@ -204,9 +206,11 @@ static void *worker_main(void *opaque) {
 
 int vt_thumbs_init(void) {
     VitaHttpsClientConfig config = {
-        .user_agent = "ViTube/" VITUBE_VERSION,
-        .connect_timeout_ms = 8000,
-        .request_timeout_ms = 15000,
+    .user_agent = "ViTube/" VITUBE_VERSION,
+    .proxy_url = http_proxy_url(),
+    .connect_timeout_ms = 8000,
+    .request_timeout_ms = 15000,
+    
     };
     g_thumb_client = vita_https_client_create(&config);
     if (!g_thumb_client) return -1;
