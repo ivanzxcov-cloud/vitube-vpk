@@ -10,6 +10,15 @@
 #define HTTP_USER_AGENT "com.google.android.youtube/21.26.364 (Linux; U; Android 11) gzip"
 
 static VitaHttpsClient *g_client;
+static char g_proxy_url[320];
+
+void http_set_proxy_url(const char *url) {
+    snprintf(g_proxy_url, sizeof(g_proxy_url), "%s", url ? url : "");
+}
+
+const char *http_proxy_url(void) {
+    return g_proxy_url;
+}
 
 void http_buf_free(http_buf_t *buf) {
     free(buf->data);
@@ -38,6 +47,7 @@ int http_init(void) {
     if (ret < 0) return ret;
     VitaHttpsClientConfig config = {
         .user_agent = HTTP_USER_AGENT,
+    .proxy_url = g_proxy_url,
         .connect_timeout_ms = 12000,
         .request_timeout_ms = 45000, /* search responses can be large */
     };
