@@ -18,7 +18,14 @@ jobs:
         with:
           submodules: recursive
 
-      - name: Build
+      - name: Build dependencies
+        run: |
+          chmod +x external/vita-hw-decoder/tools/build-ffmpeg.sh
+          chmod +x external/vita-https/tools/build-curl-mbedtls.sh
+          ./external/vita-hw-decoder/tools/build-ffmpeg.sh
+          ./external/vita-https/tools/build-curl-mbedtls.sh
+
+      - name: Build ViTube
         run: |
           mkdir -p build
           cd build
