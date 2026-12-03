@@ -69,7 +69,6 @@ static const char *row_label(int row) {
     case ROW_PROXY: return "Proxy";
     case ROW_LOG:      return vt_str(S_ROW_LOG);
     case ROW_CACHE:    return vt_str(S_ROW_CACHE);
-case ROW_PROXY:    return "Proxy";
 case ROW_NETWORK:  return vt_str(S_ROW_NETWORK);
     default:           return vt_str(S_ROW_VERSION);
     }
