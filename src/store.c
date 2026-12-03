@@ -22,6 +22,7 @@ static int g_history_count;
 static char g_searches[VT_SEARCHES_MAX][128];
 static int g_search_count;
 static int g_channel_sort;
+static char g_proxy_url[320];
 static unsigned g_revision;
 
 /* Truncation that never cuts a UTF-8 sequence (see parse.c: json_string()
