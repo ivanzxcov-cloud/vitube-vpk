@@ -23,8 +23,9 @@ enum {
 };
 
 typedef struct VitaHttpsClientConfig {
-	const char *user_agent;
-	const char *username;
+const char *user_agent;
+const char *proxy_url;
+const char *username;
 	const char *password;
 	long connect_timeout_ms;
 	long request_timeout_ms;
