@@ -36,6 +36,7 @@
 
 struct VitaHttpsClient {
 	char user_agent[128];
+	char proxy_url[320];
 	char username[256];
 	char password[256];
 	long connect_timeout_ms;
