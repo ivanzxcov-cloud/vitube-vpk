@@ -7,6 +7,7 @@
 #include <vita_https.h>
 
 #include "log.h"
+#include "net/http.h"
 
 #define MEDIA_USER_AGENT \
     "com.google.android.youtube/21.26.364 (Linux; U; Android 11) gzip"
@@ -52,6 +53,7 @@ int vt_remote_stream_factory_init(VtRemoteStreamFactory *factory,
     snprintf(factory->url, sizeof factory->url, "%s", url);
     VitaHttpsClientConfig config = {
         .user_agent = MEDIA_USER_AGENT,
+    .proxy_url = http_proxy_url(),
         .connect_timeout_ms = 10000,
         .request_timeout_ms = 30000, /* caps each range refill */
     };
