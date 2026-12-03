@@ -11,6 +11,7 @@
 #include "store.h"
 #include "ui/login_screen.h"
 #include "ui/strings.h"
+#include "ui/text_input.h"
 #include "ui/ui.h"
 #include "yt/hd_helper.h"
 #include "yt/oauth.h"
@@ -28,6 +29,7 @@ typedef enum {
     ROW_SORT,
     ROW_LOG,
     ROW_CACHE,
+    ROW_PEOXY,
     ROW_NETWORK,
     ROW_VERSION,
     ROW_COUNT
@@ -65,9 +67,11 @@ static const char *row_label(int row) {
     case ROW_REGION:   return vt_str(S_ROW_REGION);
     case ROW_LANGUAGE: return vt_str(S_ROW_LANGUAGE);
     case ROW_SORT:     return vt_str(S_ROW_SORT);
+    case ROW_PROXY:    return vt_str(S_ROW_PROXY);
     case ROW_LOG:      return vt_str(S_ROW_LOG);
     case ROW_CACHE:    return vt_str(S_ROW_CACHE);
-    case ROW_NETWORK:  return vt_str(S_ROW_NETWORK);
+case ROW_PROXY:    return "Proxy";
+case ROW_NETWORK:  return vt_str(S_ROW_NETWORK);
     default:           return vt_str(S_ROW_VERSION);
     }
 }
@@ -84,8 +88,9 @@ static const char *row_value(int row) {
     case ROW_SORT:     return vt_str(
         vt_store_channel_sort() == VT_CHANNEL_SORT_ALPHA ? S_SORT_ALPHA
                                                          : S_SORT_RECENT);
+        case ROW_PROXY:    return vt_store_proxy_url()[0] ? "Configured" : "Not set";
     case ROW_NETWORK:  return vt_str(http_connected() ? S_CONNECTED
-                                                      : S_DISCONNECTED);
+                                                  : S_DISCONNECTED);
     case ROW_VERSION:  return VITUBE_VERSION;
     default:           return "";
     }
@@ -200,6 +205,14 @@ SettingsResult settings_screen_input(unsigned pressed, unsigned direction) {
         g_modal = MODAL_CACHE;
         g_modal_cursor = CACHE_CANCEL;
         return SETTINGS_NOTHING;
+        case ROW_PROXY: {
+    char proxy_url[320];
+    int result = ui_text_input("Proxy URL", vt_store_proxy_url(),
+                               proxy_url, sizeof(proxy_url));
+    if (result == 1)
+        vt_store_set_proxy_url(proxy_url);
+    return SETTINGS_NOTHING;
+        }
     default:
         return SETTINGS_NOTHING;
     }
