@@ -185,6 +185,12 @@ static void apply_common(CURL *curl, const VitaHttpsClient *client,
 		.flags = CURL_BLOB_NOCOPY
 	};
 	curl_easy_setopt(curl, CURLOPT_USERAGENT, client->user_agent);
+		if (client->proxy_url[0]) {
+		curl_easy_setopt(curl, CURLOPT_PROXY, client->proxy_url);
+		curl_easy_setopt(curl, CURLOPT_PROXYTYPE, CURLPROXY_HTTP);
+		curl_easy_setopt(curl, CURLOPT_HTTPPROXYTUNNEL, 1L);
+		curl_easy_setopt(curl, CURLOPT_NOPROXY, "");
+		}
 	curl_easy_setopt(curl, CURLOPT_PROTOCOLS_STR, "https");
 	curl_easy_setopt(curl, CURLOPT_REDIR_PROTOCOLS_STR, "https");
 	curl_easy_setopt(curl, CURLOPT_FOLLOWLOCATION, 1L);
@@ -251,8 +257,9 @@ VitaHttpsClient *vita_https_client_create(const VitaHttpsClientConfig *config) {
 	if (s_init_count <= 0) return NULL;
 	VitaHttpsClient *client = calloc(1, sizeof(*client));
 	if (!client) return NULL;
-	snprintf(client->user_agent, sizeof(client->user_agent), "%s",
-	         config && config->user_agent ? config->user_agent : "vita-https/1.0");
+		if (config && config->proxy_url)
+		snprintf(client->proxy_url, sizeof(client->proxy_url), "%s",
+		         config->proxy_url);
 	if (config && config->username)
 		snprintf(client->username, sizeof(client->username), "%s", config->username);
 	if (config && config->password)
